@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Hill Country Ride</title>
+<meta name="description" content="Ride a bicycle through Sri Lanka's hill country: tea estates, a village, a waterfall, misty forest and a summit at dusk. Plays in the browser.">
+<meta name="theme-color" content="#14241c">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314241c'/%3E%3Cg fill='none' stroke='%23f3ead6' stroke-width='2'%3E%3Ccircle cx='9' cy='20' r='5'/%3E%3Ccircle cx='23' cy='20' r='5'/%3E%3Cpath d='M9 20l5-9h6l3 9M14 11l3 9h-8M20 11l1-3h3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three-0.186.1.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="Hill Country Ride game view"></canvas>
+<div id="fade"></div>
+
+<div id="hud" hidden>
+  <div id="stats"><b id="score">0</b><span id="time">0:00</span></div>
+  <div id="route"><canvas id="profile" width="560" height="68"></canvas><span id="place"></span></div>
+  <button id="pauseBtn" class="icon" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <div id="dash"><div id="speed"><b>0</b><span>km/h</span></div><div id="energy"><i></i><span>Stamina</span></div><div id="bells" aria-label="Bell rings left"><i></i><i></i><i></i></div></div>
+  <div id="dogArrow" hidden><svg viewBox="0 0 64 64"><path d="M32 6L58 34H42V58H22V34H6Z"/></svg><b>Dog!</b><span></span></div>
+  <div id="chase" hidden><span>Dog behind</span><i><em></em></i></div>
+  <div id="feed" aria-live="polite"></div>
+  <div id="coach" hidden><p></p><ol></ol><button id="skip" class="text">Skip practice</button></div>
+</div>
+
+<div id="touch" hidden>
+  <div id="steer" aria-label="Steer"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><i></i><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  <button data-k="rear" class="tb rear">Rear<br>brake</button><button data-k="front" class="tb front">Front<br>brake</button>
+  <button data-k="bell" class="tb bell">Bell</button><button data-k="jump" class="tb jump">Jump</button><button data-k="sprint" class="tb sprint">Sprint</button><button data-k="pedal" class="tb pedal">Pedal</button>
+</div>
+
+<main id="menu" class="screen" hidden>
+  <div class="title"><p lang="si">කඳුරට සවාරිය</p><h1>Hill Country Ride</h1><p class="lead">Tea estates to the summit, 1.7 km on an old roadster. Watch the potholes, mind the dogs, ring your bell.</p></div>
+  <nav><button id="start" class="main">Start riding</button><button data-open="practice">Practice</button><button data-open="board">Leaderboard</button><button data-open="how">Controls</button><button data-open="settings">Settings</button></nav>
+</main>
+
+<section id="panel" class="screen" role="dialog" aria-modal="true" hidden><div class="sheet"><button id="close" class="icon" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="body"></div></div></section>
+
+<div id="load"><p lang="si">කඳුරට සවාරිය</p><h1>Hill Country Ride</h1><div class="bar"><i></i></div><p id="loadText">Loading</p></div>
+<noscript>This game needs JavaScript and WebGL.</noscript>
+<script>addEventListener('error',function(e){var l=document.getElementById('loadText');if(l&&!document.getElementById('load').hidden)l.textContent='Could not start: '+(e.message||'a game file did not load. Check the connection and reload.')},true);addEventListener('unhandledrejection',function(e){var l=document.getElementById('loadText');if(l&&!document.getElementById('load').hidden)l.textContent='Could not start: '+(e.reason&&e.reason.message||e.reason)})</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

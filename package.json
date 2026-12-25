@@ -1,0 +1,11 @@
+{
+  "name": "hill-country-ride",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A 3D bicycle ride through the Sri Lankan hill country. Static site: no build step.",
+  "scripts": {
+    "start": "node tests/serve.mjs . 8080",
+    "test": "node --test tests/sim.test.mjs tests/board.test.mjs"
+  }
+}
